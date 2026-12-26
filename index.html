@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Array Methods Practice Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    JS Array Methods Practice Lab
+                </h1>
+                <p class="text-sm text-slate-400 mt-1">
+                    Click any method to run it on the live array and see its plain-English definition, syntax, and
+                    example.
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="btn-seed"
+                    class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium transition">
+                    Load Sample Data
+                </button>
+                <button id="btn-reset"
+                    class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium transition">
+                    Reset Array
+                </button>
+            </div>
+        </header>
+
+        <!-- Live Array Display + Selected Method Guide -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Live Array State -->
+            <section class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                        Current Array State
+                    </h2>
+                    <span class="text-xs font-mono bg-slate-800 text-emerald-400 px-2.5 py-1 rounded-full">
+                        length: <span id="array-length">0</span>
+                    </span>
+                </div>
+
+                <!-- Visual Pills Container -->
+                <div id="array-visual"
+                    class="flex flex-wrap gap-2 min-h-[56px] items-center p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <span class="text-slate-600 text-sm italic">Array is empty...</span>
+                </div>
+
+                <!-- Raw JSON & Return Value Output -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    <div>
+                        <p class="text-xs text-slate-400 mb-1.5 font-mono">Raw Array</p>
+                        <pre id="raw-output"
+                            class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm font-mono text-sky-400 overflow-x-auto">[]</pre>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 mb-1.5 font-mono">Last Method Result / Return Value</p>
+                        <pre id="result-output"
+                            class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm font-mono text-amber-400 overflow-x-auto">undefined</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Selected Method Guide Card -->
+            <aside
+                class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="guide-title" class="text-lg font-bold font-mono text-indigo-400">
+                            Select a method
+                        </h2>
+                        <span id="guide-badge"
+                            class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                            Ready
+                        </span>
+                    </div>
+
+                    <p id="guide-definition" class="text-sm text-slate-300 leading-relaxed">
+                        Click any button below to run it on your array and read a simple English explanation here.
+                    </p>
+
+                    <div class="space-y-1">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Syntax</p>
+                        <pre id="guide-syntax"
+                            class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs font-mono text-emerald-400 overflow-x-auto">arr.method(...)</pre>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Example</p>
+                        <pre id="guide-example"
+                            class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs font-mono text-sky-300 overflow-x-auto">// Example will appear here</pre>
+                    </div>
+                </div>
+
+                <p id="guide-inputs" class="text-xs text-slate-400 border-t border-slate-800 pt-3">
+                    <span class="font-semibold text-slate-300">Inputs used:</span> None yet
+                </p>
+            </aside>
+        </div>
+
+        <!-- Main Input Bar -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4">
+                Inputs
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label for="input-value" class="block text-xs text-slate-400 mb-1">Value / Element</label>
+                    <input id="input-value" type="text" placeholder="e.g. 42 or apple"
+                        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                    <label for="input-index" class="block text-xs text-slate-400 mb-1">Start / Index</label>
+                    <input id="input-index" type="number" placeholder="e.g. 0"
+                        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                    <label for="input-end" class="block text-xs text-slate-400 mb-1">End / Delete Count</label>
+                    <input id="input-end" type="number" placeholder="e.g. 2"
+                        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                    <label for="input-extra" class="block text-xs text-slate-400 mb-1">Separator / Multiplier /
+                        Query</label>
+                    <input id="input-extra" type="text" placeholder="e.g. , or 2"
+                        class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Method Categories Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- 1. Mutating Methods -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Mutating Methods</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                        Changes Original
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-push"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">push()</button>
+                    <button id="btn-pop"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">pop()</button>
+                    <button id="btn-unshift"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">unshift()</button>
+                    <button id="btn-shift"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">shift()</button>
+                    <button id="btn-splice"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">splice()</button>
+                    <button id="btn-sort"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">sort()</button>
+                    <button id="btn-reverse"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">reverse()</button>
+                    <button id="btn-fill"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">fill()</button>
+                    <button id="btn-copyWithin"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-mono transition">copyWithin()</button>
+                </div>
+            </section>
+
+            <!-- 2. Non-Mutating & ES2023 Copying Methods -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Non-Mutating / Copying</h3>
+                    <span
+                        class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Returns New
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-slice"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">slice()</button>
+                    <button id="btn-concat"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">concat()</button>
+                    <button id="btn-flat"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">flat()</button>
+                    <button id="btn-toSorted"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">toSorted()</button>
+                    <button id="btn-toReversed"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">toReversed()</button>
+                    <button id="btn-toSpliced"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">toSpliced()</button>
+                    <button id="btn-with"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">with()</button>
+                    <button id="btn-join"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">join()</button>
+                    <button id="btn-toString"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600/80 border border-slate-700 text-xs font-mono transition">toString()</button>
+                </div>
+            </section>
+
+            <!-- 3. Search & Check Methods -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Search & Check</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                        Lookup
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-at"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">at()</button>
+                    <button id="btn-indexOf"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">indexOf()</button>
+                    <button id="btn-lastIndexOf"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">lastIndexOf()</button>
+                    <button id="btn-includes"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">includes()</button>
+                    <button id="btn-find"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">find()</button>
+                    <button id="btn-findIndex"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">findIndex()</button>
+                    <button id="btn-findLast"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">findLast()</button>
+                    <button id="btn-findLastIndex"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">findLastIndex()</button>
+                    <button id="btn-some"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">some()</button>
+                    <button id="btn-every"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600/80 border border-slate-700 text-xs font-mono transition">every()</button>
+                </div>
+            </section>
+
+            <!-- 4. Iteration & Transformation Methods -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Iteration & Transform</h3>
+                    <span
+                        class="text-xs px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                        Callbacks
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-forEach"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">forEach()</button>
+                    <button id="btn-map"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">map()</button>
+                    <button id="btn-filter"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">filter()</button>
+                    <button id="btn-reduce"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">reduce()</button>
+                    <button id="btn-reduceRight"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">reduceRight()</button>
+                    <button id="btn-flatMap"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">flatMap()</button>
+                    <button id="btn-keys"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">keys()</button>
+                    <button id="btn-values"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">values()</button>
+                    <button id="btn-entries"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600/80 border border-slate-700 text-xs font-mono transition">entries()</button>
+                </div>
+            </section>
+
+            <!-- 5. Static Array Methods -->
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 lg:col-span-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-white">Static Array Methods</h3>
+                    <span class="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        Array.*
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-isArray"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600/80 border border-slate-700 text-xs font-mono transition">Array.isArray()</button>
+                    <button id="btn-from"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600/80 border border-slate-700 text-xs font-mono transition">Array.from()</button>
+                    <button id="btn-of"
+                        class="method-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600/80 border border-slate-700 text-xs font-mono transition">Array.of()</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Console / Log History -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                    Action Log
+                </h2>
+                <button id="btn-clear-log" class="text-xs text-slate-400 hover:text-white transition">
+                    Clear Log
+                </button>
+            </div>
+            <ul id="action-log"
+                class="space-y-2 max-h-48 overflow-y-auto font-mono text-xs bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <li class="text-slate-600 italic">No actions run yet...</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
